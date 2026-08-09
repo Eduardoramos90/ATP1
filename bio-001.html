@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIO-001 — Adenosine Triphosphate | Spirit Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --paper:#F5F3EF;
+    --paper-card:#EFEDE6;
+    --warm-gray:#D8D4CC;
+    --line: rgba(17,17,17,0.13);
+    --line-soft: rgba(17,17,17,0.07);
+    --muted: #6b6862;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ink);color:var(--paper);}
+  a{color:inherit;text-decoration:none;}
+
+  .serif{font-family:'Source Serif 4',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  section{
+    max-width:1040px;
+    margin:0 auto;
+    padding:7rem 2rem;
+  }
+  .narrow{max-width:680px;margin:0 auto;}
+
+  .rule{
+    border:none;
+    border-top:1px solid var(--line);
+    max-width:1040px;
+    margin:0 auto;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 1s ease, transform 1s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  h1,h2,h3{font-weight:500; letter-spacing:-0.01em;}
+
+  /* ================= NAV ================= */
+  header.top{
+    position:fixed;
+    top:0; left:0; right:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.4rem 2rem;
+    z-index:100;
+    mix-blend-mode:difference;
+    color:#fff;
+  }
+  header.top .mark{ font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.12em; }
+  header.top a.mark{ text-decoration:none; }
+
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:8rem 2rem 4rem;
+  }
+  .hero .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin-bottom:1.6rem;
+    opacity:0;
+    animation:fade 1s ease forwards .1s;
+  }
+  .hero h1{
+    font-size:clamp(4rem,15vw,10.5rem);
+    line-height:0.88;
+    letter-spacing:-0.03em;
+    font-weight:600;
+    opacity:0;
+    animation:fade 1.1s ease forwards .25s;
+  }
+  .hero .subtitle{
+    font-family:'Source Serif 4',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.2rem,3vw,1.6rem);
+    color:var(--muted);
+    margin-top:1.1rem;
+    opacity:0;
+    animation:fade 1.1s ease forwards .4s;
+  }
+  .hero-diagram{
+    width:min(620px,88vw);
+    height:auto;
+    display:block;
+    margin:4rem 0 2.5rem;
+    opacity:0;
+    animation:fade 1.3s ease forwards .55s;
+  }
+  .hero .tagline{
+    font-size:1.05rem;
+    max-width:480px;
+    color:var(--ink);
+    opacity:0;
+    animation:fade 1.1s ease forwards .7s;
+  }
+  .hero .meta{
+    margin-top:2.2rem;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    text-transform:uppercase;
+    opacity:0;
+    animation:fade 1.1s ease forwards .85s;
+  }
+  @keyframes fade{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ================= SECTION HEADERS ================= */
+  .section-head{ margin-bottom:2.6rem; }
+  .section-head h2{
+    font-size:clamp(1.8rem,4vw,2.4rem);
+    margin-top:0.5rem;
+  }
+
+  p.body-text{
+    font-family:'Source Serif 4',serif;
+    font-size:1.14rem;
+    line-height:1.85;
+    color:#2a2a28;
+    margin-bottom:1.3rem;
+  }
+  p.body-text:last-child{margin-bottom:0;}
+
+  /* ================= INTERACTIVE STRUCTURE ================= */
+  .structure-wrap{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:3rem;
+    align-items:center;
+    margin-top:1rem;
+  }
+  @media (max-width:820px){ .structure-wrap{grid-template-columns:1fr; gap:2rem;} }
+
+  .struct-svg-box{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:2rem 1.2rem;
+  }
+  #interactive-svg{ width:100%; height:auto; display:block; }
+  .struct-region{ cursor:pointer; transition:opacity .25s ease; }
+  .struct-hit{ fill:transparent; }
+  .struct-label-dot{ opacity:0; transition:opacity .25s ease; }
+  .struct-region.active .struct-label-dot{ opacity:1; }
+  .struct-region.active .struct-line{ stroke:var(--ink); stroke-width:1.6; }
+  .struct-region.active .struct-atom-text{ font-weight:600; }
+
+  .info-panel{
+    border-left:1px solid var(--line);
+    padding-left:2rem;
+    min-height:190px;
+  }
+  .info-panel .info-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.66rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:0.6rem;
+  }
+  .info-panel h3{
+    font-size:1.5rem;
+    margin-bottom:0.8rem;
+    font-family:'Source Serif 4',serif;
+    font-weight:600;
+  }
+  .info-panel p{
+    font-family:'Inter',sans-serif;
+    font-size:0.95rem;
+    line-height:1.7;
+    color:#3a3833;
+  }
+  .region-nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem;
+    margin-top:1.6rem;
+  }
+  .region-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.66rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:0.45rem 0.8rem;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:transparent;
+    color:var(--muted);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .region-btn:hover, .region-btn.active{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+
+  /* ================= CARDS: WHY IT MATTERS ================= */
+  .cards-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:2.5rem;
+    border-radius:8px;
+    overflow:hidden;
+  }
+  @media (max-width:900px){ .cards-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .cards-grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--paper);
+    padding:2.2rem 1.6rem;
+    transition:background .3s ease;
+  }
+  .card:hover{ background:var(--paper-card); }
+  .card svg{ width:30px; height:30px; margin-bottom:1.2rem; }
+  .card h4{ font-size:1rem; margin-bottom:0.5rem; font-weight:500; }
+  .card p{ font-size:0.88rem; color:var(--muted); line-height:1.6; }
+
+  /* ================= FACTS ================= */
+  .facts-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.4rem;
+    margin-top:2.5rem;
+  }
+  @media (max-width:900px){ .facts-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .facts-grid{grid-template-columns:1fr;} }
+  .fact-card{
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:1.7rem 1.4rem;
+  }
+  .fact-card .fact-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.63rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:0.7rem;
+  }
+  .fact-card .fact-value{
+    font-family:'Source Serif 4',serif;
+    font-size:1.25rem;
+    line-height:1.4;
+  }
+
+  /* ================= ACCESS OTHER PAGES ================= */
+  .related-scroll{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.4rem;
+    margin-top:2.5rem;
+  }
+  @media (max-width:800px){ .related-scroll{grid-template-columns:1fr;} }
+  .related-card{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:2rem 1.6rem;
+    display:block;
+    transition:transform .3s ease, border-color .3s ease;
+    position:relative;
+  }
+  .related-card:hover{ transform:translateY(-4px); border-color:var(--ink); }
+  .related-card.current{ opacity:0.45; pointer-events:none; }
+  .related-card .rel-code{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.63rem;
+    color:var(--muted);
+    letter-spacing:0.1em;
+  }
+  .related-card h4{
+    font-family:'Source Serif 4',serif;
+    font-size:1.6rem;
+    margin:0.6rem 0 0.6rem;
+  }
+  .related-card p{ font-size:0.88rem; color:var(--muted); line-height:1.6; }
+  .related-card .arrow{
+    position:absolute; top:1.8rem; right:1.6rem;
+    font-size:0.9rem; color:var(--muted);
+    transition:transform .3s ease;
+  }
+  .related-card:hover .arrow{ transform:translate(3px,-3px); }
+
+  /* ================= INSPIRATION ================= */
+  .inspiration{
+    text-align:center;
+  }
+  .inspiration p.body-text{
+    font-size:1.3rem;
+    line-height:1.9;
+    color:#2a2a28;
+  }
+
+  /* ================= REFERENCES ================= */
+  .refs-list{ margin-top:2rem; }
+  .ref-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:1.1rem 0;
+    border-bottom:1px solid var(--line-soft);
+    font-size:0.92rem;
+  }
+  .ref-item .ref-name{ font-family:'Source Serif 4',serif; }
+  .ref-item .ref-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.65rem;
+    color:var(--muted);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+
+  /* ================= FOOTER ================= */
+  footer{
+    padding:4.5rem 2rem 3rem;
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+  footer .logo{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+  }
+  footer .collection{
+    margin-top:0.8rem;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.65rem;
+    color:var(--muted);
+    letter-spacing:0.1em;
+  }
+  footer .collection a{ border-bottom:1px solid var(--line); }
+  footer .copyright{
+    margin-top:2rem;
+    font-size:0.68rem;
+    color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="index.html">SPIRIT MATH</a>
+  <span class="mark">BIO-001</span>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="kicker">Field Notes on Living Systems</div>
+  <h1>BIO-001</h1>
+  <div class="subtitle">Adenosine Triphosphate</div>
+
+  <svg class="hero-diagram" viewBox="0 0 3508 2481" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Structural formula of ATP">
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3282.997,651.14L3257.443,685.212" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3242.004,751.226L3282.997,851.845" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3327.184,874.205L3424.608,842.795" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3242.004,886.982L3148.306,919.457" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3254.818,912.035L3155.056,947.47" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3492.99,858.5L3517.522,879.618" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3298.439,919.457L3333.533,1024.253" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3013.938,1098.36L3046.988,1087.116" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3114.11,1098.36L3188.229,1171.955" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3315.986,1092.738L3246.309,1171.955" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3260.96,1215.227L3333.533,1283.712" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3246.309,1236.351L3315.986,1305.858" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3194.86,1227.833L3123.99,1305.858" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3109.34,1373.832L3142.73,1470.596" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3358.746,1478.603L3384.982,1504.157" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3290.602,1463.952L3188.229,1501.091" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3109.34,1510.801L3011.553,1544.532" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3118.88,1534.311L3018.367,1568.383" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3163.855,1544.532L3197.586,1647.941" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3188.229,1714.068L3088.798,1818.465" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3056.79,2113.411L3145.377,1994.5" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3319.144,2053.956L3145.377,1994.5" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3056.79,2177.807L3145.377,2295.356" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3314.715,2236.582L3145.377,2295.356" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3319.144,2053.956L3314.715,2236.582" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3502.801,1959.707L3536.328,1978.788" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3499.53,2334.499L3536.328,2314.328" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2717.975,2449.076L2595.529,2522.278" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2595.529,2669.346L2595.529,2522.278" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2774.54,2474.364L2882.346,2539.58" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2790.511,2449.076L2912.958,2522.278" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2912.958,2522.278L2912.958,2711.271" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2882.346,2694.634L2753.911,2769.832" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2912.958,2711.271L2753.911,2799.136" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2753.911,2799.136L2631.095,2732.233" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2618.744,2667.959L2619.17,2538.486" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2753.911,2799.136L2753.911,2944.794" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2789.104,3002.29L2818.128,3026.567" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2717.127,3002.29L2687.314,3026.567" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2913.519,2710.714L3047.763,2755.689" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3087.477,2718.305L3159.219,2617.125" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3108.411,2735.423L3191.928,2617.125" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3191.928,2617.125L3108.411,2501.335" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3047.763,2480.183L2912.958,2522.278" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-954.040684,2372.694259)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-799.899203,2078.243534)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-462.877495,1746.164548)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-207.542417,2301.574912)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,48.459968,1746.211631)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1100.520397,1924.437505)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1269.360815,1890.782937)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1245.938683,2224.429155)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1586.362458,2236.755018)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1601.472155,1902.748863)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1756.57557,2202.739621)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1903.465893,1753.06176)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-2056.757483,2049.620154)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-890.623301,5261.774013)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-1426.808117,5829.486639)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-1686.553754,5087.810446)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-2046.805079,5397.846478)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,1056.445058,5988.874468)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,1056.452761,6240.281979)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,109.685027,5069.527054)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-284.088373,5069.490796)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-500.777813,5581.027364)">
+        <text x="3425.472px" y="1442.083px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">P</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-902.932035,5495.09264)">
+        <text x="3425.472px" y="1442.083px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">P</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-1298.802783,5404.968434)">
+        <text x="3425.472px" y="1442.083px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">P</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-405.712472,4707.382913)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-25.344212,4705.741785)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-88.998577,5345.986942)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-447.590195,5134.771659)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,256.175029,5134.83646)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-1.42212,-1.081866,0.987567,-1.2989,4799.814159,7443.170018)">
+        <path d="M3331.019,2236.582L3347.324,2353.129L3314.715,2353.129L3331.019,2236.582Z" style="fill:#111111;stroke:#111111;stroke-width:3.17px;"/>
+    </g>
+    <g transform="matrix(-1.459898,1.02993,-0.940474,-1.333645,9002.431327,483.566618)">
+        <path d="M3331.019,2236.582L3347.324,2353.129L3314.715,2353.129L3331.019,2236.582Z" style="fill:#111111;stroke:#111111;stroke-width:3.17px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(0.034228,-1.179863,1.278494,-0.034155,-679.723395,4925.380566)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.28px;"/>
+    </g>
+    <g transform="matrix(0.056041,-1.110055,1.271677,-0.055972,-721.089812,4745.038708)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.34px;"/>
+    </g>
+    <g transform="matrix(0.080546,-1.031636,1.264018,-0.080481,-768.019605,4542.767251)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.39px;"/>
+    </g>
+    <g transform="matrix(0.103925,-0.956818,1.256712,-0.103864,-813.372153,4349.668928)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.44px;"/>
+    </g>
+    <g transform="matrix(0.12966,-0.874459,1.248668,-0.129605,-863.437159,4137.364121)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.49px;"/>
+    </g>
+    <g transform="matrix(0.154358,-0.79542,1.240949,-0.154307,-912.149276,3933.514457)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.54px;"/>
+    </g>
+    <g transform="matrix(0.179215,-0.715874,1.233181,-0.179168,-959.975513,3728.374191)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.58px;"/>
+    </g>
+    <g transform="matrix(0.200201,-0.648713,1.226622,-0.200158,-999.235631,3554.772939)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.61px;"/>
+    </g>
+    <g transform="matrix(0.224794,-0.570011,1.218936,-0.224755,-1047.679017,3351.783272)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.65px;"/>
+    </g>
+    <g transform="matrix(0.253231,-0.479006,1.210048,-0.253198,-1105.913228,3118.75028)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.68px;"/>
+    </g>
+    <g transform="matrix(0.285994,-0.374159,1.199809,-0.285966,-1168.715051,2847.893108)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.71px;"/>
+    </g>
+    <g transform="matrix(0.306261,-0.309298,1.193474,-0.306237,-1207.434087,2680.149044)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.73px;"/>
+    </g>
+    <g transform="matrix(0.326529,-0.244438,1.18714,-0.326509,-1246.153123,2512.40498)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.74px;"/>
+    </g>
+    <g transform="matrix(0.346796,-0.179577,1.180806,-0.34678,-1283.582954,2344.661035)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.74px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,-1.049064,-0.000097,4421.386244,5204.898747)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.61px;"/>
+    </g>
+    <g transform="matrix(-0.027918,-1.179869,-1.040351,-0.034368,4476.641974,4921.787766)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.74px;"/>
+    </g>
+    <g transform="matrix(-0.045664,-1.110064,-1.034805,-0.056185,4510.293046,4741.452816)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.82px;"/>
+    </g>
+    <g transform="matrix(-0.0656,-1.031649,-1.028574,-0.080692,4548.469985,4539.189196)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.91px;"/>
+    </g>
+    <g transform="matrix(-0.08462,-0.956836,-1.02263,-0.104074,4585.363982,4346.098445)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5px;"/>
+    </g>
+    <g transform="matrix(-0.105557,-0.874481,-1.016086,-0.129813,4626.09158,4133.801998)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.09px;"/>
+    </g>
+    <g transform="matrix(-0.12565,-0.795445,-1.009806,-0.154514,4665.718762,3929.960469)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.17px;"/>
+    </g>
+    <g transform="matrix(-0.145872,-0.715904,-1.003486,-0.179374,4704.625004,3724.828189)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.26px;"/>
+    </g>
+    <g transform="matrix(-0.162946,-0.648746,-0.99815,-0.200363,4736.562492,3551.233492)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.33px;"/>
+    </g>
+    <g transform="matrix(-0.182953,-0.570049,-0.991897,-0.224959,4775.971047,3348.251915)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.4px;"/>
+    </g>
+    <g transform="matrix(-0.206089,-0.479048,-0.984666,-0.2534,4823.345019,3115.228647)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.48px;"/>
+    </g>
+    <g transform="matrix(-0.232742,-0.374206,-0.976336,-0.286167,4874.433693,2844.381961)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.56px;"/>
+    </g>
+    <g transform="matrix(-0.249231,-0.309349,-0.971183,-0.306437,4905.931211,2676.644363)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.6px;"/>
+    </g>
+    <g transform="matrix(-0.26572,-0.244492,-0.966029,-0.326707,4937.42873,2508.906765)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.64px;"/>
+    </g>
+    <g transform="matrix(-0.282209,-0.179635,-0.960876,-0.346977,4967.877184,2341.16907)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.67px;"/>
+    </g>
+</svg>
+
+  <p class="tagline serif" style="font-style:italic;">"The universal energy carrier of living cells."</p>
+  <div class="meta">2 min read</div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= SECTION 1 — WHAT IS ATP ================= -->
+<section id="what">
+  <div class="narrow reveal">
+    <div class="section-head">
+      <span class="eyebrow">01 — Introduction</span>
+      <h2>What is ATP?</h2>
+    </div>
+    <p class="body-text">Every living cell runs on a single currency of energy. That currency is ATP — Adenosine Triphosphate — a small molecule found in every organism on Earth, from the simplest bacterium to the most complex human tissue.</p>
+    <p class="body-text">ATP does not create energy. It transfers it. When a cell needs to move, build, signal, or think, it draws on the energy stored within ATP's chemical bonds — releasing exactly what is needed, precisely where it is needed.</p>
+    <p class="body-text">This transfer happens continuously, at a scale that is difficult to imagine: trillions of ATP molecules are formed and consumed inside your body every second, powering functions so constant that they go entirely unnoticed.</p>
+    <p class="body-text">It is, in the most literal sense, the molecule that keeps life in motion.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= SECTION 2 — STRUCTURE ================= -->
+<section id="structure">
+  <div class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">02 — Anatomy</span>
+      <h2>Understanding the Structure</h2>
+    </div>
+    <p class="body-text narrow" style="margin-bottom:0;">Hover — or select — each region of the molecule to explore its role.</p>
+
+    <div class="structure-wrap">
+      <div class="struct-svg-box">
+        <svg viewBox="0 0 3508 2481" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive structural formula of ATP" id="interactive-svg">
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3282.997,651.14L3257.443,685.212" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3242.004,751.226L3282.997,851.845" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3327.184,874.205L3424.608,842.795" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3242.004,886.982L3148.306,919.457" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3254.818,912.035L3155.056,947.47" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3492.99,858.5L3517.522,879.618" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3298.439,919.457L3333.533,1024.253" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3013.938,1098.36L3046.988,1087.116" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3114.11,1098.36L3188.229,1171.955" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3315.986,1092.738L3246.309,1171.955" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3260.96,1215.227L3333.533,1283.712" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3246.309,1236.351L3315.986,1305.858" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3194.86,1227.833L3123.99,1305.858" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3109.34,1373.832L3142.73,1470.596" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3358.746,1478.603L3384.982,1504.157" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3290.602,1463.952L3188.229,1501.091" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3109.34,1510.801L3011.553,1544.532" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3118.88,1534.311L3018.367,1568.383" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3163.855,1544.532L3197.586,1647.941" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3188.229,1714.068L3088.798,1818.465" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3056.79,2113.411L3145.377,1994.5" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3319.144,2053.956L3145.377,1994.5" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3056.79,2177.807L3145.377,2295.356" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3314.715,2236.582L3145.377,2295.356" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3319.144,2053.956L3314.715,2236.582" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3502.801,1959.707L3536.328,1978.788" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3499.53,2334.499L3536.328,2314.328" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2717.975,2449.076L2595.529,2522.278" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2595.529,2669.346L2595.529,2522.278" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2774.54,2474.364L2882.346,2539.58" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2790.511,2449.076L2912.958,2522.278" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2912.958,2522.278L2912.958,2711.271" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2882.346,2694.634L2753.911,2769.832" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2912.958,2711.271L2753.911,2799.136" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2753.911,2799.136L2631.095,2732.233" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2618.744,2667.959L2619.17,2538.486" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2753.911,2799.136L2753.911,2944.794" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2789.104,3002.29L2818.128,3026.567" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2717.127,3002.29L2687.314,3026.567" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M2913.519,2710.714L3047.763,2755.689" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3087.477,2718.305L3159.219,2617.125" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3108.411,2735.423L3191.928,2617.125" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3191.928,2617.125L3108.411,2501.335" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3047.763,2480.183L2912.958,2522.278" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-954.040684,2372.694259)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-799.899203,2078.243534)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-462.877495,1746.164548)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-207.542417,2301.574912)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,48.459968,1746.211631)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1100.520397,1924.437505)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1269.360815,1890.782937)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1245.938683,2224.429155)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1586.362458,2236.755018)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1601.472155,1902.748863)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1756.57557,2202.739621)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-1903.465893,1753.06176)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.000039,-1.26459,1.264274,0.000116,-2056.757483,2049.620154)">
+        <text x="777.15px" y="1887.021px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.79px;stroke-linecap:butt;stroke-miterlimit:2;">O</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-890.623301,5261.774013)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-1426.808117,5829.486639)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-1686.553754,5087.810446)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-2046.805079,5397.846478)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,1056.445058,5988.874468)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,1056.452761,6240.281979)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,109.685027,5069.527054)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-284.088373,5069.490796)">
+        <g transform="matrix(50,0,0,50,3474.273572,1762.576325)">
+        </g>
+        <text x="3438.165px" y="1762.576px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">H</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-500.777813,5581.027364)">
+        <text x="3425.472px" y="1442.083px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">P</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-902.932035,5495.09264)">
+        <text x="3425.472px" y="1442.083px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">P</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-1298.802783,5404.968434)">
+        <text x="3425.472px" y="1442.083px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">P</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-405.712472,4707.382913)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-25.344212,4705.741785)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-88.998577,5345.986942)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-447.590195,5134.771659)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,256.175029,5134.83646)">
+        <g transform="matrix(50,0,0,50,2715.879548,2327.405287)">
+        </g>
+        <text x="2679.771px" y="2327.405px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:50px;fill:#111111;stroke:#111111;stroke-width:0.78px;stroke-linecap:butt;stroke-miterlimit:2;">N</text>
+    </g>
+    <g transform="matrix(-1.42212,-1.081866,0.987567,-1.2989,4799.814159,7443.170018)">
+        <path d="M3331.019,2236.582L3347.324,2353.129L3314.715,2353.129L3331.019,2236.582Z" style="fill:#111111;stroke:#111111;stroke-width:3.17px;"/>
+    </g>
+    <g transform="matrix(-1.459898,1.02993,-0.940474,-1.333645,9002.431327,483.566618)">
+        <path d="M3331.019,2236.582L3347.324,2353.129L3314.715,2353.129L3331.019,2236.582Z" style="fill:#111111;stroke:#111111;stroke-width:3.17px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,1.289204,0.000119,-611.799801,5208.502889)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.2px;"/>
+    </g>
+    <g transform="matrix(0.034228,-1.179863,1.278494,-0.034155,-679.723395,4925.380566)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.28px;"/>
+    </g>
+    <g transform="matrix(0.056041,-1.110055,1.271677,-0.055972,-721.089812,4745.038708)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.34px;"/>
+    </g>
+    <g transform="matrix(0.080546,-1.031636,1.264018,-0.080481,-768.019605,4542.767251)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.39px;"/>
+    </g>
+    <g transform="matrix(0.103925,-0.956818,1.256712,-0.103864,-813.372153,4349.668928)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.44px;"/>
+    </g>
+    <g transform="matrix(0.12966,-0.874459,1.248668,-0.129605,-863.437159,4137.364121)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.49px;"/>
+    </g>
+    <g transform="matrix(0.154358,-0.79542,1.240949,-0.154307,-912.149276,3933.514457)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.54px;"/>
+    </g>
+    <g transform="matrix(0.179215,-0.715874,1.233181,-0.179168,-959.975513,3728.374191)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.58px;"/>
+    </g>
+    <g transform="matrix(0.200201,-0.648713,1.226622,-0.200158,-999.235631,3554.772939)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.61px;"/>
+    </g>
+    <g transform="matrix(0.224794,-0.570011,1.218936,-0.224755,-1047.679017,3351.783272)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.65px;"/>
+    </g>
+    <g transform="matrix(0.253231,-0.479006,1.210048,-0.253198,-1105.913228,3118.75028)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.68px;"/>
+    </g>
+    <g transform="matrix(0.285994,-0.374159,1.199809,-0.285966,-1168.715051,2847.893108)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.71px;"/>
+    </g>
+    <g transform="matrix(0.306261,-0.309298,1.193474,-0.306237,-1207.434087,2680.149044)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.73px;"/>
+    </g>
+    <g transform="matrix(0.326529,-0.244438,1.18714,-0.326509,-1246.153123,2512.40498)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.74px;"/>
+    </g>
+    <g transform="matrix(0.346796,-0.179577,1.180806,-0.34678,-1283.582954,2344.661035)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.74px;"/>
+    </g>
+    <g transform="matrix(-0.00004,-1.289526,-1.049064,-0.000097,4421.386244,5204.898747)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.61px;"/>
+    </g>
+    <g transform="matrix(-0.027918,-1.179869,-1.040351,-0.034368,4476.641974,4921.787766)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.74px;"/>
+    </g>
+    <g transform="matrix(-0.045664,-1.110064,-1.034805,-0.056185,4510.293046,4741.452816)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.82px;"/>
+    </g>
+    <g transform="matrix(-0.0656,-1.031649,-1.028574,-0.080692,4548.469985,4539.189196)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:4.91px;"/>
+    </g>
+    <g transform="matrix(-0.08462,-0.956836,-1.02263,-0.104074,4585.363982,4346.098445)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5px;"/>
+    </g>
+    <g transform="matrix(-0.105557,-0.874481,-1.016086,-0.129813,4626.09158,4133.801998)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.09px;"/>
+    </g>
+    <g transform="matrix(-0.12565,-0.795445,-1.009806,-0.154514,4665.718762,3929.960469)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.17px;"/>
+    </g>
+    <g transform="matrix(-0.145872,-0.715904,-1.003486,-0.179374,4704.625004,3724.828189)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.26px;"/>
+    </g>
+    <g transform="matrix(-0.162946,-0.648746,-0.99815,-0.200363,4736.562492,3551.233492)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.33px;"/>
+    </g>
+    <g transform="matrix(-0.182953,-0.570049,-0.991897,-0.224959,4775.971047,3348.251915)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.4px;"/>
+    </g>
+    <g transform="matrix(-0.206089,-0.479048,-0.984666,-0.2534,4823.345019,3115.228647)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.48px;"/>
+    </g>
+    <g transform="matrix(-0.232742,-0.374206,-0.976336,-0.286167,4874.433693,2844.381961)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.56px;"/>
+    </g>
+    <g transform="matrix(-0.249231,-0.309349,-0.971183,-0.306437,4905.931211,2676.644363)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.6px;"/>
+    </g>
+    <g transform="matrix(-0.26572,-0.244492,-0.966029,-0.326707,4937.42873,2508.906765)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.64px;"/>
+    </g>
+    <g transform="matrix(-0.282209,-0.179635,-0.960876,-0.346977,4967.877184,2341.16907)">
+        <path d="M3079.582,1832.957L3115.808,1821.635" style="fill:none;stroke:#111111;stroke-width:5.67px;"/>
+    </g>
+
+    <g class="struct-region" data-region="adenine">
+        <rect class="struct-hit" x="2410" y="960" width="1010" height="1230"/>
+        <rect class="struct-label-dot" x="2410" y="960" width="1010" height="1230" rx="28" fill="#D8D4CC" fill-opacity="0.16" stroke="#111111" stroke-width="4" stroke-dasharray="16 14"/>
+    </g>
+    <g class="struct-region" data-region="ribose">
+        <rect class="struct-hit" x="1470" y="500" width="850" height="1060"/>
+        <rect class="struct-label-dot" x="1470" y="500" width="850" height="1060" rx="28" fill="#D8D4CC" fill-opacity="0.16" stroke="#111111" stroke-width="4" stroke-dasharray="16 14"/>
+    </g>
+    <g class="struct-region" data-region="alpha">
+        <rect class="struct-hit" x="1120" y="640" width="500" height="850"/>
+        <rect class="struct-label-dot" x="1120" y="640" width="500" height="850" rx="24" fill="#D8D4CC" fill-opacity="0.16" stroke="#111111" stroke-width="4" stroke-dasharray="16 14"/>
+    </g>
+    <g class="struct-region" data-region="beta">
+        <rect class="struct-hit" x="720" y="550" width="480" height="850"/>
+        <rect class="struct-label-dot" x="720" y="550" width="480" height="850" rx="24" fill="#D8D4CC" fill-opacity="0.16" stroke="#111111" stroke-width="4" stroke-dasharray="16 14"/>
+    </g>
+    <g class="struct-region" data-region="gamma">
+        <rect class="struct-hit" x="120" y="550" width="590" height="850"/>
+        <rect class="struct-label-dot" x="120" y="550" width="590" height="850" rx="24" fill="#D8D4CC" fill-opacity="0.16" stroke="#111111" stroke-width="4" stroke-dasharray="16 14"/>
+    </g>
+    <g font-family="IBM Plex Mono" font-size="52" fill="#6b6862" text-anchor="middle" letter-spacing="2">
+        <text x="415" y="2320">GAMMA</text>
+        <text x="960" y="2320">BETA</text>
+        <text x="1370" y="2320">ALPHA</text>
+        <text x="1895" y="2320">RIBOSE</text>
+        <text x="2915" y="2320">ADENINE</text>
+    </g>
+</svg>
+      </div>
+
+      <div class="info-panel">
+        <div class="info-eyebrow" id="panel-eyebrow">Region 1 / 5</div>
+        <h3 id="panel-title">Adenine</h3>
+        <p id="panel-text">A nitrogen-containing base — the same structural family found in DNA. It gives the molecule its chemical identity and its name.</p>
+
+        <div class="region-nav">
+          <button class="region-btn active" data-region="adenine">Adenine</button>
+          <button class="region-btn" data-region="ribose">Ribose</button>
+          <button class="region-btn" data-region="alpha">Alpha Phosphate</button>
+          <button class="region-btn" data-region="beta">Beta Phosphate</button>
+          <button class="region-btn" data-region="gamma">Gamma Phosphate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= SECTION 3 — WHY IT MATTERS ================= -->
+<section id="matters">
+  <div class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">03 — Function</span>
+      <h2>Why Does ATP Matter?</h2>
+    </div>
+    <p class="body-text narrow" style="margin-bottom:0;">A single molecule, at work across nearly every biological process.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#111111" stroke-width="1.3"><path d="M8 30 Q14 18 20 30 Q26 18 32 30" stroke-linecap="round"/><path d="M10 12 L14 20 M30 12 L26 20" stroke-linecap="round"/></svg>
+        <h4>Muscle Contraction</h4>
+        <p>Powers the sliding of muscle fibers, enabling every deliberate movement of the body.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#111111" stroke-width="1.3"><rect x="8" y="14" width="24" height="14" rx="3"/><path d="M14 14 L14 8 M26 14 L26 8" stroke-linecap="round"/><path d="M20 21 h4" stroke-linecap="round"/></svg>
+        <h4>Active Transport</h4>
+        <p>Moves molecules across cell membranes, even against their natural gradient.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#111111" stroke-width="1.3"><path d="M12 8 C12 20 28 20 28 32" stroke-linecap="round"/><path d="M28 8 C28 20 12 20 12 32" stroke-linecap="round"/><line x1="14" y1="12" x2="26" y2="12"/><line x1="14" y1="28" x2="26" y2="28"/></svg>
+        <h4>DNA Synthesis</h4>
+        <p>Supplies the energy required to build and repair genetic material.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#111111" stroke-width="1.3"><circle cx="20" cy="20" r="12"/><path d="M20 14 L20 20 L25 23" stroke-linecap="round"/></svg>
+        <h4>Cellular Metabolism</h4>
+        <p>Drives the thousands of chemical reactions that sustain every living cell.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= SECTION 4 — FACTS ================= -->
+<section id="facts">
+  <div class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">04 — Data</span>
+      <h2>Scientific Facts</h2>
+    </div>
+
+    <div class="facts-grid">
+      <div class="fact-card">
+        <div class="fact-label">Molecular Formula</div>
+        <div class="fact-value mono" style="font-size:1.1rem;">C₁₀H₁₆N₅O₁₃P₃</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Molecular Mass</div>
+        <div class="fact-value">507.18 g/mol</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Biological Role</div>
+        <div class="fact-value">Primary cellular energy carrier</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Discovery</div>
+        <div class="fact-value">Isolated in 1929 by Karl Lohmann</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= SECTION 5 — ACCESS OTHER PAGES ================= -->
+<section id="related">
+  <div class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">05 — Acesso</span>
+      <h2>As outras páginas</h2>
+    </div>
+    <p class="body-text narrow" style="margin-bottom:0;">Este site faz parte de um conjunto de três estudos.</p>
+
+    <div class="related-scroll">
+      <a class="related-card" href="asymptote.html">
+        <span class="rel-code mono">01</span>
+        <span class="arrow">↗</span>
+        <h4 class="serif">Asymptote</h4>
+        <p>A camiseta que estampa a equação — Study No. 01, Convergence.</p>
+      </a>
+      <a class="related-card" href="field-note-002.html">
+        <span class="rel-code mono">02</span>
+        <span class="arrow">↗</span>
+        <h4 class="serif">Field Note 002</h4>
+        <p>The Infinite — uma meditação matemática sobre limites e Ω.</p>
+      </a>
+      <div class="related-card current">
+        <span class="rel-code mono">03</span>
+        <h4 class="serif">BIO-001</h4>
+        <p>Adenosine Triphosphate — você está aqui.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= SECTION 6 — INSPIRATION ================= -->
+<section id="inspiration" class="inspiration">
+  <div class="narrow reveal">
+    <div class="section-head" style="text-align:center;">
+      <span class="eyebrow">06 — Note</span>
+      <h2>Inspiration</h2>
+    </div>
+    <p class="body-text serif">This design does not attempt to explain why life exists — only to notice how it works. ATP is one small part of a system so intricate, so quietly ordered, that studying it closely tends to inspire a kind of stillness. This piece is an invitation to look closer at what is already happening, constantly, inside every one of us.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ================= REFERENCES ================= -->
+<section id="references">
+  <div class="narrow reveal">
+    <div class="section-head">
+      <span class="eyebrow">References</span>
+    </div>
+    <div class="refs-list">
+      <div class="ref-item">
+        <span class="ref-name">Nature — Cell Biology</span>
+        <span class="ref-tag">Journal</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-name">PubMed — National Library of Medicine</span>
+        <span class="ref-tag">Database</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-name">Khan Academy — Biology</span>
+        <span class="ref-tag">Course</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-name">OpenStax — Biology 2e</span>
+        <span class="ref-tag">Textbook</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="logo">SPIRIT MATH</div>
+  <div class="collection">COLLECTION — BIO-001 · <a href="index.html">Índice</a></div>
+  <div class="social">
+  </div>
+  <div class="copyright">© Spirit Math. All rights reserved.</div>
+</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  },{threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // interactive structure
+  const regionData = {
+    adenine: {
+      title: 'Adenine',
+      text: 'A nitrogen-containing base — the same structural family found in DNA. It gives the molecule its chemical identity and its name.',
+      index: 1
+    },
+    ribose: {
+      title: 'Ribose',
+      text: 'A five-carbon sugar that forms the molecular backbone, linking the adenine base to the phosphate chain.',
+      index: 2
+    },
+    alpha: {
+      title: 'Alpha Phosphate',
+      text: 'The phosphate group closest to the ribose. It anchors the triphosphate chain to the rest of the molecule.',
+      index: 3
+    },
+    beta: {
+      title: 'Beta Phosphate',
+      text: 'The middle phosphate. Its bonds sit under considerable strain — a key reason the chain stores usable energy.',
+      index: 4
+    },
+    gamma: {
+      title: 'Gamma Phosphate',
+      text: 'The outermost phosphate. Its bond is the one broken during hydrolysis, releasing energy the cell can use immediately.',
+      index: 5
+    }
+  };
+
+  const svgRegions = document.querySelectorAll('.struct-region');
+  const navButtons = document.querySelectorAll('.region-btn');
+  const panelTitle = document.getElementById('panel-title');
+  const panelText = document.getElementById('panel-text');
+  const panelEyebrow = document.getElementById('panel-eyebrow');
+
+  function setActive(key){
+    svgRegions.forEach(r => r.classList.toggle('active', r.dataset.region === key));
+    navButtons.forEach(b => b.classList.toggle('active', b.dataset.region === key));
+    const d = regionData[key];
+    panelTitle.textContent = d.title;
+    panelText.textContent = d.text;
+    panelEyebrow.textContent = 'Region ' + d.index + ' / 5';
+  }
+
+  svgRegions.forEach(r => {
+    r.addEventListener('mouseenter', () => setActive(r.dataset.region));
+    r.addEventListener('click', () => setActive(r.dataset.region));
+  });
+  navButtons.forEach(b => {
+    b.addEventListener('mouseenter', () => setActive(b.dataset.region));
+    b.addEventListener('click', () => setActive(b.dataset.region));
+  });
+
+  setActive('adenine');
+</script>
+
+</body>
+</html>
